@@ -23,16 +23,31 @@ export async function POST() {
   const session = await requireUserSession();
   if (!session) return unauthorizedResponse();
 
+  // Esta rota apaga contas, transações e conexões reais. Fica desligada por padrão
+  // e só funciona enquanto ALLOW_DATA_RESET=true estiver nas variáveis de ambiente.
+  if (process.env.ALLOW_DATA_RESET !== "true") {
+    return NextResponse.json(
+      {
+        error:
+          "Limpeza de dados desativada. Para liberar, defina ALLOW_DATA_RESET=true nas variáveis de ambiente, faça novo deploy e remova a variável depois de usar.",
+      },
+      { status: 403 }
+    );
+  }
+
   const db = getDb();
-  await db.delete(transactions);
-  await db.delete(creditCardBills);
-  await db.delete(budgets);
-  await db.delete(goals);
-  await db.delete(recurringItems);
-  await db.delete(aiInsights);
-  await db.delete(documents);
-  await db.delete(accounts);
-  await db.delete(connections);
+  // Tudo ou nada: se uma das exclusões falhar, nenhuma vale (evita ficar com metade dos dados).
+  await db.transaction(async (tx) => {
+    await tx.delete(transactions);
+    await tx.delete(creditCardBills);
+    await tx.delete(budgets);
+    await tx.delete(goals);
+    await tx.delete(recurringItems);
+    await tx.delete(aiInsights);
+    await tx.delete(documents);
+    await tx.delete(accounts);
+    await tx.delete(connections);
+  });
   await ensureBaseSeed();
 
   return NextResponse.json({

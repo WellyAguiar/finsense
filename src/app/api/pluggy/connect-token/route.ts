@@ -3,6 +3,7 @@ import { PluggyClient } from "pluggy-sdk";
 import { requireUserSession } from "@/lib/session";
 import { unauthorizedResponse } from "@/lib/auth-guard";
 import { isPluggyConfigured } from "@/lib/env";
+import { buildPluggyWebhookUrl } from "@/lib/pluggy-webhook";
 
 export async function POST(req: NextRequest) {
   const session = await requireUserSession();
@@ -24,11 +25,10 @@ export async function POST(req: NextRequest) {
       clientSecret: process.env.PLUGGY_CLIENT_SECRET!,
     });
 
-    const origin = req.nextUrl.origin;
-    const webhookUrl =
-      origin && origin.startsWith("https://")
-        ? `${origin}/api/webhooks/pluggy`
-        : undefined;
+    const webhookUrl = buildPluggyWebhookUrl(
+      req.nextUrl.origin,
+      process.env.PLUGGY_WEBHOOK_SECRET
+    );
 
     const data = await client.createConnectToken(itemId, {
       clientUserId: session.user?.email ?? "owner",

@@ -26,7 +26,7 @@ Software web de uso pessoal projetado para rodar **gratuitamente na Vercel**, co
 - **Motor Financeiro Sem Dupla Contagem:** valores sempre em centavos (`bigint`), detecção e pareamento automático de transferências entre contas próprias (`TRANSFER`) e pagamentos de fatura (`CC_PAYMENT`), além de projeção de parcelas futuras de cartão.
 - **Categorização Híbrida (Regras + Gemini):** regras locais de custo zero com aprendizado automático das suas correções + lote no Gemini Flash para limpar nomes confusos de fatura.
 - **Leitor Multimodal de PDFs & Comprovantes:** envie faturas em PDF, notas fiscais, boletos ou prints de Pix; o Gemini extrai os lançamentos e alerta se já existe registro similar no Open Finance.
-- **Chat IA com Dados Reais + Gráficos Inline:** o Gemini consulta consultas SQL read-only exatas no PostgreSQL (via tool calling) e renderiza gráficos interativos dentro da conversa.
+- **Chat IA com Dados Reais + Gráficos Inline:** o Gemini consulta os dados por ferramentas tipadas somente leitura (saldos, resumo do período, gastos por categoria, busca de transações, faturas, orçamentos, recorrentes e metas) e renderiza gráficos interativos dentro da conversa.
 - **Alertas Proativos & Relatório Mensal:** detecção de reajustes em assinaturas, anomalias de gasto por categoria, ritmo de orçamento e diagnóstico mensal no painel.
 - **Segurança Single-User & Portabilidade:** login Google OAuth (Auth.js v5) travado exclusivamente ao seu `ALLOWED_EMAIL` + exportação completa de backup em JSON e CSV.
 
@@ -47,11 +47,16 @@ Software web de uso pessoal projetado para rodar **gratuitamente na Vercel**, co
 
 ### 3. Google Gemini API (Créditos do Google AI Pro)
 1. Acesse o [Google AI Studio](https://aistudio.google.com/apikey), vincule seus créditos mensais do Google Developer Program / AI Pro e gere sua chave.
-2. Preencha `GOOGLE_GENERATIVE_AI_API_KEY` (padrão `GEMINI_MODEL="gemini-2.5-flash"`).
+2. Preencha `GOOGLE_GENERATIVE_AI_API_KEY` (padrão `GEMINI_MODEL="gemini-3.1-flash-lite"`).
 
 ### 4. Open Finance Brasil — Meu Pluggy (Grátis até 5 bancos)
 1. Crie sua conta em [meu.pluggy.ai](https://meu.pluggy.ai) e conecte seus bancos via Open Finance.
 2. Acesse [dashboard.pluggy.ai](https://dashboard.pluggy.ai) com o mesmo e-mail, crie uma aplicação para obter `PLUGGY_CLIENT_ID` e `PLUGGY_CLIENT_SECRET`, e copie os **Item IDs** das suas conexões para colar em `/configuracoes`.
+3. Gere um segredo aleatório e preencha `PLUGGY_WEBHOOK_SECRET`. Com ele, `/api/webhooks/pluggy` recusa chamadas sem o segredo, e as conexões criadas pela tela já saem com `?token=...` na URL do webhook. Conexões antigas precisam ser reconectadas (ou ter o webhook atualizado no dashboard do Pluggy) para enviar o segredo; até lá continuam sincronizando pelo cron diário e pelo botão.
+
+### 5. Banco compartilhado e limpeza de dados
+- O `drizzle.config.ts` ignora tabelas `sec_*` (`tablesFilter: ["!sec_*"]`), porque o mesmo banco pode hospedar outro sistema. Não remova esse filtro.
+- `/api/demo/reset` apaga contas, transações e conexões. Fica desligada e só funciona com `ALLOW_DATA_RESET="true"`; remova a variável depois de usar.
 
 ---
 

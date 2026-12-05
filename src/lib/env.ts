@@ -29,6 +29,8 @@ export function getEnvStatus() {
     auth: isAuthConfigured(),
     gemini: isGeminiConfigured(),
     pluggy: isPluggyConfigured(),
+    pluggyWebhookSecret: Boolean(process.env.PLUGGY_WEBHOOK_SECRET?.trim()),
+    dataResetAllowed: process.env.ALLOW_DATA_RESET === "true",
     cronSecret: Boolean(process.env.CRON_SECRET),
     allowedEmail: process.env.ALLOWED_EMAIL ? maskEmail(process.env.ALLOWED_EMAIL) : null,
     geminiModel: getGeminiModelName(),
