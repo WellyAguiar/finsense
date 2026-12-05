@@ -17,7 +17,7 @@ export const DEFAULT_CATEGORIES: DefaultCategory[] = [
   // Despesas
   { name: "Moradia", slug: "moradia", type: "EXPENSE", icon: "home", color: "#6366f1" },
   { name: "Supermercado", slug: "supermercado", type: "EXPENSE", icon: "shopping-cart", color: "#f97316" },
-  { name: "Alimentação & Delivery", slug: "alimentacao", type: "EXPENSE", icon: "utensils", color: "#ef4444" },
+  { name: "Alimentação & Bebidas", slug: "alimentacao", type: "EXPENSE", icon: "utensils", color: "#ef4444" },
   { name: "Transporte", slug: "transporte", type: "EXPENSE", icon: "car", color: "#3b82f6" },
   { name: "Saúde & Farmácia", slug: "saude", type: "EXPENSE", icon: "heart-pulse", color: "#ec4899" },
   { name: "Assinaturas & Streaming", slug: "assinaturas", type: "EXPENSE", icon: "repeat", color: "#8b5cf6" },

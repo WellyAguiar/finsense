@@ -65,6 +65,9 @@ export function PluggyConnectButton({
       {connectToken && (
         <PluggyConnect
           connectToken={connectToken}
+          // Sem `updateItem` o widget abre o fluxo de conexão nova e cria outro item,
+          // mesmo que o token tenha sido gerado para um item existente.
+          {...(updateItemId ? { updateItem: updateItemId } : {})}
           includeSandbox={includeSandbox}
           theme="dark"
           onSuccess={async (itemData) => {

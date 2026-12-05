@@ -357,9 +357,9 @@ async function seedDemo() {
     {
       type: "BUDGET_PACE",
       severity: "CRITICAL",
-      title: "Orçamento de Alimentação & Delivery ultrapassado",
+      title: "Orçamento de Alimentação & Bebidas ultrapassado",
       summaryMd:
-        "Você já gastou **R$ 648,90** em Alimentação & Delivery este mês frente ao teto de **R$ 600,00** (108%).",
+        "Você já gastou **R$ 648,90** em Alimentação & Bebidas este mês frente ao teto de **R$ 600,00** (108%).",
       referenceMonth: currentMonth,
     },
   ]);
