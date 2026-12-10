@@ -68,6 +68,10 @@ export async function POST(req: NextRequest) {
     }
   } catch (err) {
     console.error(`Pluggy webhook error (${eventName}, item ${itemId}):`, err);
+    return NextResponse.json(
+      { received: false, error: "Falha ao processar evento do Pluggy." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ received: true });

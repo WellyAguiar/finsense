@@ -135,6 +135,16 @@ describe("POST /api/webhooks/pluggy com segredo configurado", () => {
     expect(syncPluggyItem).not.toHaveBeenCalled();
     expect(dbWrites).toHaveLength(0);
   });
+
+  it("retorna 500 quando a sincronização falha para o Pluggy reenviar o evento", async () => {
+    syncPluggyItem.mockRejectedValueOnce(new Error("Pluggy API 503"));
+    const res = await POST(
+      webhookRequest({ body: { event: "item/updated", itemId: ITEM_ID }, query: `token=${SECRET}` })
+    );
+    expect(res.status).toBe(500);
+    const body = (await res.json()) as { received: boolean };
+    expect(body.received).toBe(false);
+  });
 });
 
 describe("POST /api/webhooks/pluggy em modo legado (sem segredo configurado)", () => {
